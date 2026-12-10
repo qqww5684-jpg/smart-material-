@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SMART MATERIAL LAB | Advanced Engineering Simulator</title>
+
+<style>
+:root{
+--bg:#07111e;
+--panel:#101e30;
+--panel2:#0b1929;
+--line:#263d55;
+--cyan:#36c9f4;
+--gold:#e9b85c;
+--white:#edf5ff;
+--muted:#91a8bd;
+--green:#55d6a0;
+--red:#ff7373;
+}
+*{box-sizing:border-box}
+body{
+margin:0;
+background:radial-gradient(circle at 75% 0%,#17324b 0,transparent 35%),var(--bg);
+color:var(--white);
+font-family:Arial,sans-serif;
+}
+header{
+padding:18px 4%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+background:#081522;
+border-bottom:1px solid var(--line);
+position:sticky;
+top:0;
+z-index:10;
+}
+.brand{display:flex;align-items:center;gap:13px}
+.logo{
+width:46px;height:46px;border-radius:12px;
+background:linear-gradient(135deg,var(--cyan),#1674a5);
+display:grid;place-items:center;
+color:#061321;font-weight:900;font-size:25px;
+}
+.brand h1{font-size:18px;letter-spacing:1.5px;margin:0}
+.brand small{font-size:10px;color:var(--muted);letter-spacing:2px}
+.online{
+font-size:11px;color:var(--green);
+border:1px solid #28634e;padding:8px 12px;border-radius:30px;
+}
+main{max-width:1450px;margin:auto;padding:28px 3% 55px}
+.hero{
+display:grid;grid-template-columns:1.5fr 1fr;gap:18px;
+}
+.hero-main,.hero-side,.panel,.test-card,.info{
+background:linear-gradient(145deg,#14263b,#0c1929);
+border:1px solid var(--line);
+border-radius:17px;
+}
+.hero-main{padding:30px}
+.eyebrow{color:var(--cyan);font-size:11px;letter-spacing:3px;font-weight:bold}
+.hero h2{font-size:clamp(29px,4vw,47px);margin:13px 0}
+.hero h2 span{color:var(--cyan)}
+.hero p{color:var(--muted);line-height:1.7}
+.hero-side{padding:25px;display:flex;flex-direction:column;justify-content:center}
+.stat{
+display:flex;justify-content:space-between;
+padding:12px 0;border-bottom:1px solid var(--line);
+color:var(--muted);font-size:13px;
+}
+.stat strong{color:var(--white)}
+.section-head{
+display:flex;justify-content:space-between;align-items:end;
+margin:28px 0 14px;
+}
+.section-head h3{margin:0;font-size:21px}
+.section-head p{color:var(--muted);font-size:12px;margin:6px 0 0}
+.tag{
+font-size:10px;color:var(--cyan);
+border:1px solid #28617b;padding:7px 10px;border-radius:20px;
+}
+.test-grid{
+display:grid;grid-template-columns:repeat(4,1fr);gap:12px;
+}
+.test-card{
+padding:16px;text-align:left;color:var(--white);
+cursor:pointer;transition:.2s;min-height:112px;
+}
+.test-card:hover,.test-card.active{
+border-color:var(--cyan);transform:translateY(-3px);
+background:linear-gradient(145deg,#183b54,#102238);
+}
+.test-icon{font-size:25px}
+.test-card b{display:block;margin:9px 0 5px}
+.test-card small{color:var(--muted);font-size:11px}
+.workspace{
+display:grid;grid-template-columns:minmax(0,1.6fr) minmax(300px,.9fr);
+gap:16px;margin-top:18px;
+}
+.panel{padding:19px;min-width:0}
+.panel-title{
+display:flex;justify-content:space-between;align-items:center;
+margin-bottom:15px;gap:10px;
+}
+.panel-title h3{font-size:16px;margin:0}
+.machine-wrap{
+background:linear-gradient(180deg,#081522,#0c1b2b);
+border:1px solid #20364d;border-radius:13px;
+min-height:340px;display:grid;place-items:center;overflow:hidden;
+}
+svg{width:100%;height:auto;max-height:410px}
+.machine-frame{fill:#1a3046;stroke:#6c849a;stroke-width:3}
+.machine-metal{fill:#8fa6b9;stroke:#d8e5f0;stroke-width:2}
+.machine-dark{fill:#304d67;stroke:#8198ac;stroke-width:2}
+.machine-gold{fill:#e9b85c;stroke:#ffe0a0;stroke-width:2}
+.specimen{fill:#35c9f4;stroke:#c4f3ff;stroke-width:2}
+.specimen-damaged{fill:#ff7777;stroke:#ffd1d1;stroke-width:2}
+.machine-label{fill:#9db0c5;font-size:11px;text-anchor:middle}
+.controls{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
+.btn{
+border:1px solid #38536c;background:#1a3048;color:white;
+padding:10px 15px;border-radius:9px;cursor:pointer;font-weight:bold;
+}
+.btn.primary{background:linear-gradient(120deg,#36c9f4,#167ba8);color:#041522;border:0}
+.btn.gold{background:var(--gold);color:#1a170e;border:0}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.metric{
+padding:13px;background:#091725;border:1px solid #20364d;border-radius:11px;
+}
+.metric small{color:var(--muted);font-size:11px;display:block}
+.metric strong{font-size:21px;display:block;margin-top:6px}
+.metric em{color:var(--cyan);font-style:normal;font-size:10px}
+.input-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:15px}
+.field label{font-size:11px;color:var(--muted);display:block;margin-bottom:6px}
+.field input,.field select{
+width:100%;padding:10px;background:#081522;color:white;
+border:1px solid #30485f;border-radius:8px;outline:none;
+}
+.field input:focus,.field select:focus{border-color:var(--cyan)}
+.graph{
+width:100%;height:190px;background:#081522;
+border:1px solid #20364d;border-radius:11px;margin-top:14px;
+}
+.result{
+margin-top:12px;padding:12px;border-radius:10px;
+background:#0a1b2a;border:1px solid #29465d;
+font-size:12px;line-height:1.6;color:var(--green);
+}
+.note{color:var(--muted);font-size:10px;line-height:1.6;margin-top:12px}
+.info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+.info{padding:17px}
+.info h4{color:var(--cyan);margin:0 0 8px}
+.info p{color:var(--muted);font-size:12px;line-height:1.6;margin:0}
+footer{
+text-align:center;padding:27px 15px;border-top:1px solid var(--line);
+color:var(--muted);font-size:12px;line-height:1.8;
+}
+footer b{color:var(--gold);font-size:16px}
+@media(max-width:900px){
+.hero,.workspace{grid-template-columns:1fr}
+.test-grid{grid-template-columns:repeat(2,1fr)}
+.info-grid{grid-template-columns:1fr}
+}
+@media(max-width:480px){
+header{padding:13px}
+.brand h1{font-size:13px}
+.online{font-size:9px}
+.hero-main{padding:20px}
+.panel{padding:13px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="brand">
+<div class="logo">M</div>
+<div>
+<h1>SMART MATERIAL LAB</h1>
+<small>ADVANCED MATERIALS ENGINEERING</small>
+</div>
+</div>
+<div class="online">● SIMULATOR ONLINE</div>
+</header>
+
+<main>
+
+<section class="hero">
+<div class="hero-main">
+<div class="eyebrow">ENGINEERING SIMULATION PLATFORM</div>
+<h2>Advanced <span>Materials</span> Testing</h2>
+<p>
+An interactive virtual engineering laboratory designed to demonstrate
+the mechanical response of materials under different loading conditions.
+Observe machine motion, specimen deformation, stress and strain.
+</p>
+</div>
+
+<div class="hero-side">
+<div class="eyebrow">LABORATORY SYSTEM</div>
+<div class="stat"><span>Testing machines</span><strong>07</strong></div>
+<div class="stat"><span>Simulation type</span><strong>Force-driven</strong></div>
+<div class="stat"><span>Platform version</span><strong>3.0 Advanced</strong></div>
+<div class="stat"><span>Mode</span><strong>Educational</strong></div>
+</div>
+</section>
+
+<div class="section-head">
+<div>
+<h3>Mechanical Testing Machines</h3>
+<p>Select a machine to run its dedicated simulation.</p>
+</div>
+<span class="tag">7 TEST SYSTEMS</span>
+</div>
+
+<section class="test-grid">
+<button class="test-card active" data-test="tensile">
+<span class="test-icon">↕</span><b>Tensile Test</b><small>Axial tension and elongation</small>
+</button>
+<button class="test-card" data-test="compression">
+<span class="test-icon">⇵</span><b>Compression Test</b><small>Axial compression and barreling</small>
+</button>
+<button class="test-card" data-test="bending">
+<span class="test-icon">⌒</span><b>Bending Test</b><small>Three-point flexural loading</small>
+</button>
+<button class="test-card" data-test="torsion">
+<span class="test-icon">⟳</span><b>Torsion Test</b><small>Torque and angular deformation</small>
+</button>
+<button class="test-card" data-test="hardness">
+<span class="test-icon">▼</span><b>Hardness Test</b><small>Indenter penetration</small>
+</button>
+<button class="test-card" data-test="impact">
+<span class="test-icon">⚒</span><b>Impact Test</b><small>Pendulum impact simulation</small>
+</button>
+<button class="test-card" data-test="fatigue">
+<span class="test-icon">↔</span><b>Fatigue Test</b><small>Cyclic loading simulation</small>
+</button>
+</section>
+
+<section class="workspace">
+
+<div class="panel">
+<div class="panel-title">
+<h3 id="machineTitle">Universal Tensile Testing Machine</h3>
+<span class="tag" id="machineTag">TENSILE</span>
+</div>
+
+<div class="machine-wrap">
+<svg id="machineSvg" viewBox="0 0 700 390"></svg>
+</div>
+
+<div class="controls">
+<button class="btn primary" id="startBtn">▶ Start Test</button>
+<button class="btn" id="pauseBtn" disabled>Ⅱ Pause</button>
+<button class="btn gold" id="resetBtn">↻ Reset</button>
+</div>
+
+<div class="result" id="statusText">
+Machine ready. Set the specimen and load parameters, then start the simulation.
+</div>
+
+<p class="note">
+The simulation uses simplified educational mechanical models.
+It illustrates the relationship between applied load and deformation.
+It is not a substitute for finite-element analysis or certified laboratory testing.
+</p>
+</div>
+
+<div class="panel">
+<div class="panel-title">
+<h3>Live Measurements</h3>
+<span class="tag">LIVE DATA</span>
+</div>
+
+<div class="metrics">
+<div class="metric"><small>Applied Force</small><strong id="forceVal">0.00</strong><em>kN</em></div>
+<div class="metric"><small>Displacement</small><strong id="dispVal">0.00</strong><em>mm</em></div>
+<div class="metric"><small>Engineering Stress</small><strong id="stressVal">0.00</strong><em>MPa</em></div>
+<div class="metric"><small>Engineering Strain</small><strong id="strainVal">0.000</strong><em>%</em></div>
+<div class="metric"><small>Elastic Modulus</small><strong id="modulusVal">70</strong><em>GPa</em></div>
+<div class="metric"><small>Test Progress</small><strong id="progressVal">0</strong><em>%</em></div>
+</div>
+
+<div class="input-grid">
+<div class="field">
+<label>Material</label>
+<select id="material">
+<option value="aluminum">Aluminium 6061</option>
+<option value="steel">Mild Steel</option>
+<option value="copper">Copper</option>
+<option value="stainless">Stainless Steel</option>
+<option value="polymer">Polyethylene</option>
+</select>
+</div>
+
+<div class="field">
+<label>Cross-sectional area (mm²)</label>
+<input id="area" type="number" min="1" value="100">
+</div>
+
+<div class="field">
+<label>Original length (mm)</label>
+<input id="length" type="number" min="1" value="50">
+</div>
+
+<div class="field">
+<label>Maximum applied force (kN)</label>
+<input id="maxForce" type="number" min="0.1" step="0.1" value="15">
+</div>
+
+<div class="field">
+<label>Loading rate (kN/s)</label>
+<input id="rate" type="number" min="0.1" step="0.1" value="1">
+</div>
+
+<div class="field">
+<label>Simulation speed</label>
+<select id="speed">
+<option value="0.5">Slow</option>
+<option value="1" selected>Normal</option>
+<option value="2">Fast</option>
+</select>
+</div>
+</div>
+
+<canvas id="graph" class="graph" width="700" height="260"></canvas>
+<p class="note">Graph: engineering stress versus engineering strain.</p>
+</div>
+
+</section>
+
+<section class="info-grid">
+<div class="info">
+<h4>Stress</h4>
+<p>Engineering stress is calculated by dividing the applied axial force by the original cross-sectional area: σ = F/A.</p>
+</div>
+<div class="info">
+<h4>Strain</h4>
+<p>Engineering strain is the change in length divided by the original length: ε = ΔL/L₀.</p>
+</div>
+<div class="info">
+<h4>Elastic Modulus</h4>
+<p>Young's modulus represents material stiffness. In the elastic region, stress is proportional to strain according to Hooke's law.</p>
+</div>
+</section>
+
+</main>
+
+<footer>
+SMART MATERIAL LAB · Advanced Virtual Materials Engineering Laboratory<br>
+<b>تصميم وتطوير: م. رضا الرماحي</b><br>
+© 2026 جميع الحقوق محفوظة
+</footer>
+
+<script>
+const $=id=>document.getElementById(id);
+
+const materials={
+aluminum:{name:"Aluminium 6061",E:69000,yield:276,ultimate:310,hardness:95},
+steel:{name:"Mild Steel",E:200000,yield:250,ultimate:400,hardness:120},
+copper:{name:"Copper",E:110000,yield:70,ultimate:220,hardness:45},
+stainless:{name:"Stainless Steel",E:193000,yield:290,ultimate:550,hardness:180},
+polymer:{name:"Polyethylene",E:1000,yield:25,ultimate:30,hardness:10}
+};
+
+const definitions={
+tensile:{title:"Universal Tensile Testing Machine",tag:"TENSILE TEST"},
+compression:{title:"Hydraulic Compression Testing Machine",tag:"COMPRESSION TEST"},
+bending:{title:"Three-Point Bending Testing Machine",tag:"BENDING TEST"},
+torsion:{title:"Rotary Torsion Testing Machine",tag:"TORSION TEST"},
+hardness:{title:"Indentation Hardness Testing Machine",tag:"HARDNESS TEST"},
+impact:{title:"Pendulum Impact Testing Machine",tag:"IMPACT TEST"},
+fatigue:{title:"Cyclic Fatigue Testing Machine",tag:"FATIGUE TEST"}
+};
+
+let test="tensile";
+let running=false;
+let progress=0;
+let lastTime=0;
+let animationId=null;
+let history=[];
+let failed=false;
+let cycleCount=0;
+
+function getInputs(){
+const material=materials[$("material").value];
+return {
+material,
+area:Math.max(1,Number($("area").value)||100),
+length:Math.max(1,Number($("length").value)||50),
+maxForce:Math.max(.1,Number($("maxForce").value)||15),
+rate:Math.max(.1,Number($("rate").value)||1),
+speed:Number($("speed").value)||1
+};
+}
+
+function svgBase(){
+return `
+<defs>
+<linearGradient id="metalGradient" x1="0" x2="1">
+<stop offset="0" stop-color="#536d84"/>
+<stop offset=".5" stop-color="#c4d2df"/>
+<stop offset="1" stop-color="#536d84"/>
+</linearGradient>
+</defs>`;
+}
+
+function tensileMachine(){
+return svgBase()+`
+<rect x="185" y="20" width="330" height="345" rx="10" class="machine-frame"/>
+<rect x="205" y="32" width="20" height="310" fill="url(#metalGradient)"/>
+<rect x="475" y="32" width="20" height="310" fill="url(#metalGradient)"/>
+<rect x="195" y="20" width="310" height="25" rx="5" class="machine-dark"/>
+<rect x="290" y="47" width="120" height="22" class="machine-gold"/>
+<rect x="340" y="69" width="20" height="50" class="machine-metal" id="movingHead"/>
+<rect x="315" y="116" width="70" height="15" class="machine-dark"/>
+<path id="specimen" class="specimen" d="M337 131 L363 131 L363 160 L354 170 L354 255 L363 265 L363 295 L337 295 L337 265 L346 255 L346 170 L337 160 Z"/>
+<rect x="315" y="295" width="70" height="15" class="machine-dark"/>
+<rect x="340" y="310" width="20" height="32" class="machine-metal"/>
+<text x="350" y="355" class="machine-label">TENSILE SPECIMEN</text>`;
+}
+
+function compressionMachine(){
+return svgBase()+`
+<rect x="175" y="20" width="350" height="345" rx="10" class="machine-frame"/>
+<rect x="195" y="30" width="18" height="320" fill="url(#metalGradient)"/>
+<rect x="487" y="30" width="18" height="320" fill="url(#metalGradient)"/>
+<rect x="185" y="20" width="330" height="24" class="machine-dark"/>
+<rect x="280" y="65" width="140" height="24" class="machine-gold"/>
+<rect x="335" y="89" width="30" height="40" class="machine-metal" id="movingHead"/>
+<rect x="270" y="245" width="160" height="18" class="machine-metal"/>
+<path id="specimen" class="specimen" d="M315 145 L385 145 L385 245 L315 245 Z"/>
+<rect x="340" y="263" width="20" height="60" class="machine-dark"/>
+<text x="350" y="350" class="machine-label">COMPRESSION SPECIMEN</text>`;
+}
+
+function bendingMachine(){
+return svgBase()+`
+<rect x="175" y="20" width="350" height="345" rx="10" class="machine-frame"/>
+<rect x="195" y="30" width="18" height="320" class="machine-metal"/>
+<rect x="487" y="30" width="18" height="320" class="machine-metal"/>
+<rect x="185" y="20" width="330" height="24" class="machine-dark"/>
+<rect x="245" y="270" width="210" height="16" class="machine-metal"/>
+<path d="M265 286 L240 325 L290 325 Z M435 286 L410 325 L460 325 Z" class="machine-metal"/>
+<path id="specimen" d="M250 235 Q350 235 450 235 L450 252 Q350 252 250 252 Z" class="specimen"/>
+<rect x="337" y="70" width="26" height="90" class="machine-metal" id="movingHead"/>
+<path id="loadingNose" d="M320 160 L380 160 L350 205 Z" class="machine-gold"/>
+<text x="350" y="350" class="machine-label">THREE POINT BENDING</text>`;
+}
+
+function torsionMachine(){
+return svgBase()+`
+<rect x="175" y="20" width="350" height="345" rx="10" class="machine-frame"/>
+<rect x="195" y="30" width="18" height="320" class="machine-metal"/>
+<rect x="487" y="30" width="18" height="320" class="machine-metal"/>
+<rect x="245" y="160" width="55" height="65" class="machine-metal"/>
+<rect x="400" y="160" width="55" height="65" class="machine-metal"/>
+<rect x="300" y="185" width="100" height="15" rx="6" class="specimen" id="specimen"/>
+<circle cx="272" cy="192" r="35" fill="none" stroke="#e9b85c" stroke-width="8"/>
+<circle cx="428" cy="192" r="35" fill="none" stroke="#8fa6b9" stroke-width="8"/>
+<path d="M272 157 L272 120 M428 157 L428 120" class="machine-metal"/>
+<text x="350" y="285" class="machine-label">TORQUE DRIVE SYSTEM</text>
+<text x="350" y="310" class="machine-label">TORSION SPECIMEN</text>`;
+}
+
+function hardnessMachine(){
+return svgBase()+`
+<rect x="175" y="20" width="350" height="345" rx="10" class="machine-frame"/>
+<rect x="195" y="30" width="18" height="320" class="machine-metal"/>
+<rect x="487" y="30" width="18" height="320" class="machine-metal"/>
+<rect x="280" y="65" width="140" height="24" class="machine-gold"/>
+<rect x="340" y="89" width="20" height="95" class="machine-metal" id="movingHead"/>
+<path id="indenter" d="M325 184 L375 184 L350 225 Z" class="machine-gold"/>
+<rect x="270" y="245" width="160" height="24" class="machine-metal"/>
+<rect x="280" y="269" width="140" height="32" rx="3" class="specimen" id="specimen"/>
+<text x="350" y="340" class="machine-label">HARDNESS SPECIMEN</text>`;
+}
+
+function impactMachine(){
+return svgBase()+`
+<rect x="175" y="20" width="350" height="345" rx="10" class="machine-frame"/>
+<rect x="195" y="30" width="18" height="320" class="machine-metal"/>
+<rect x="487" y="30" width="18" height="320" class="machine-metal"/>
+<circle cx="350" cy="70" r="16" class="machine-gold"/>
+<path id="pendulumArm" d="M350 70 L455 180" stroke="#a8bbce" stroke-width="10" stroke-linecap="round"/>
+<circle id="hammer" cx="455" cy="180" r="25" class="machine-gold"/>
+<rect x="250" y="245" width="200" height="18" class="machine-metal"/>
+<path id="specimen" d="M320 225 L380 225 L380 245 L320 245 Z" class="specimen"/>
+<text x="350" y="320" class="machine-label">NOTCHED IMPACT SPECIMEN</text>`;
+}
+
+function fatigueMachine(){
+return svgBase()+`
+<rect x="175" y="20" width="350" height="345" rx="10" class="machine-frame"/>
+<rect x="195" y="30" width="18" height="320" class="machine-metal"/>
+<rect x="487" y="30" width="18" height="320" class="machine-metal"/>
+<rect x="245" y="165" width="55" height="55" class="machine-metal"/>
+<rect x="400" y="165" width="55" height="55" class="machine-metal"/>
+<rect x="300" y="184" width="100" height="17" rx="5" class="specimen" id="specimen"/>
+<rect x="330" y="65" width="40" height="40" class="machine-gold"/>
+<path d="M350 105 L350 160" stroke="#a8bbce" stroke-width="8" id="movingHead"/>
+<text x="350" y="280" class="machine-label">CYCLIC LOAD FRAME</text>`;
+}
+
+function renderMachine(){
+const builders={
+tensile:tensileMachine,
+compression:compressionMachine,
+bending:bendingMachine,
+torsion:torsionMachine,
+hardness:hardnessMachine,
+impact:impactMachine,
+fatigue:fatigueMachine
+};
+$("machineSvg").innerHTML=builders[test]();
+}
+
+function selectTest(name){
+stop();
+test=name;
+progress=0;
+history=[];
+failed=false;
+cycleCount=0;
+
+document.querySelectorAll(".test-card").forEach(card=>{
+card.classList.toggle("active",card.dataset.test===name);
+});
+
+$("machineTitle").textContent=definitions[name].title;
+$("machineTag").textContent=definitions[name].tag;
+renderMachine();
+updateMeasurements();
+drawGraph();
+
+$("statusText").textContent=
+"Machine ready. Adjust the force and specimen parameters, then press Start Test.";
+}
+
+document.querySelectorAll(".test-card").forEach(card=>{
+card.addEventListener("click",()=>selectTest(card.dataset.test));
+});
+
+function calculateResponse(){
+const p=progress;
+const v=getInputs();
+const area=v.area;
+const length=v.length;
+const E=v.material.E;
+const yieldStress=v.material.yield;
+const ultimate=v.material.ultimate;
+
+let forceN=0;
+let stress=0;
+let strain=0;
+let displacement=0;
+let deformation=0;
+
+if(test==="impact"){
+forceN=v.maxForce*1000*p;
+stress=forceN/area;
+strain=p*.025;
+displacement=p*8;
+}
+else if(test==="hardness"){
+forceN=v.maxForce*1000*p;
+stress=forceN/area;
+strain=p*.01;
+displacement=p*2;
+}
+else if(test==="torsion"){
+forceN=v.maxForce*1000*p;
+stress=forceN/area;
+strain=p*.015;
+displacement=p*15;
+}
+else if(test==="bending"){
+forceN=v.maxForce*1000*p;
+const I=(area*area)/12;
+const width=length;
+const delta=(forceN*Math.pow(width,3))/(48*(E*1000)*Math.max(I,1));
+displacement=delta;
+stress=(forceN*width)/(4*Math.max(I,1));
+strain=stress/E;
+}
+else if(test==="fatigue"){
+forceN=v.maxForce*1000*(.5+.5*Math.sin(progress*18*Math.PI));
+stress=forceN/area;
+strain=stress/E;
+displacement=strain*length;
+}
+else{
+forceN=v.maxForce*1000*p;
+stress=forceN/area;
+
+let totalStrain=stress/E;
+
+if(stress>yieldStress){
+const plastic=(stress-yieldStress)/(E*8);
+totalStrain=(yieldStress/E)+plastic;
+}
+
+strain=totalStrain;
+displacement=strain*length;
+
+if(test==="compression"){
+strain=-Math.abs(strain);
+displacement=-Math.abs(displacement);
+}
+}
+
+let damage=0;
+if(test==="tensile"||test==="compression"){
+if(stress>yieldStress){
+damage=Math.min(1,(stress-yieldStress)/Math.max(1,ultimate-yieldStress));
+}
+if(stress>=ultimate){
+damage=1;
+}
+}
+
+return{
+force:forceN/1000,
+stress,
+strain,
+displacement,
+damage,
+E,
+yieldStress,
+ultimate,
+area,
+length
+};
+}
+
+function updateMeasurements(){
+const r=calculateResponse();
+$("forceVal").textContent=r.force.toFixed(2);
+$("dispVal").textContent=r.displacement.toFixed(3);
+$("stressVal").textContent=r.stress.toFixed(2);
+$("strainVal").textContent=(r.strain*100).toFixed(3);
+$("modulusVal").textContent=(r.E/1000).toFixed(1);
+$("progressVal").textContent=Math.round(progress*100);
+}
+
+function updateMachine(){
+const r=calculateResponse();
+const p=progress;
+
+const specimen=$("specimen");
+const head=$("movingHead");
+
+if(test==="tensile"){
+if(head)head.setAttribute("transform",`translate(0 ${p*55})`);
+if(specimen){
+const extension=Math.min(1.7,1+p*.75);
+const neck=Math.max(.5,1-p*.35);
+specimen.setAttribute("d",
+`M${337+(1-neck)*12} 131
+L${363-(1-neck)*12} 131
+L${363-(1-neck)*12} 160
+L${354} ${170}
+L${354} ${255+p*20}
+L${363-(1-neck)*12} ${265+p*20}
+L${363-(1-neck)*12} ${295+p*20}
+L${337+(1-neck)*12} ${295+p*20}
+L${337+(1-neck)*12} ${265+p*20}
+L${346} ${255+p*20}
+L${346} 170
+L${337+(1-neck)*12} 160 Z`);
+}
+}
+else if(test==="compression"){
+if(head)head.setAttribute("transform",`translate(0 ${p*55})`);
+if(specimen){
+const top=145+p*42;
+const bottom=245;
+const width=70+p*23;
+const middle=(top+bottom)/2;
+const bulge=p*24;
+specimen.setAttribute("d",
+`M${350-width/2} ${top}
+Q${350-bulge} ${middle} ${350-width/2} ${bottom}
+L${350+width/2} ${bottom}
+Q${350+bulge} ${middle} ${350+width/2} ${top} Z`);
+}
+}
+else if(test==="bending"){
+if(head)head.setAttribute("transform",`translate(0 ${p*48})`);
+const nose=$("loadingNose");
+if(nose)nose.setAttribute("transform",`translate(0 ${p*48})`);
+if(specimen){
+const deflection=p*55;
+specimen.setAttribute("d",
+`M250 235 Q350 ${235+deflection} 450 235
+L450 ${252+deflection} Q350 ${252+deflection} 250 252 Z`);
+}
+}
+else if(test==="torsion"){
+if(specimen)specimen.setAttribute("transform",`rotate(${p*75} 350 192)`);
+}
+else if(test==="hardness"){
+if(head)head.setAttribute("transform",`translate(0 ${p*40})`);
+const indenter=$("indenter");
+if(indenter)indenter.setAttribute("transform",`translate(0 ${p*40})`);
+if(specimen){
+const depth=p*14;
+specimen.setAttribute("d",
+`M280 269 L${335-depth/2} 269
+Q350 ${269+depth} ${365+depth/2} 269
+L420 269 L420 301 L280 301 Z`);
+}
+}
+else if(test==="impact"){
+const angle=Math.sin(Math.min(1,p*1.2)*Math.PI/2)*65;
+const arm=$("pendulumArm");
+const hammer=$("hammer");
+if(arm)arm.setAttribute("transform",`rotate(${angle} 350 70)`);
+if(hammer)hammer.setAttribute("transform",`rotate(${angle} 350 70)`);
+if(specimen&&p>.65)specimen.setAttribute("class","specimen-damaged");
+}
+else if(test==="fatigue"){
+if(head)head.setAttribute("transform",`translate(0 ${Math.sin(p*30*Math.PI)*12})`);
+if(specimen)specimen.setAttribute("transform",`translate(0 ${Math.sin(p*30*Math.PI)*5})`);
+}
+if(specimen&&r.damage>.7)specimen.setAttribute("class","specimen-damaged");
+}
+
+function drawGraph(){
+const canvas=$("graph");
+const ctx=canvas.getContext("2d");
+const w=canvas.width,h=canvas.height;
+ctx.clearRect(0,0,w,h);
+
+ctx.strokeStyle="#243b52";
+ctx.lineWidth=1;
+
+for(let i=0;i<=5;i++){
+const y=25+i*(h-50)/5;
+ctx.beginPath();ctx.moveTo(45,y);ctx.lineTo(w-15,y);ctx.stroke();
+}
+for(let i=0;i<=5;i++){
+const x=45+i*(w-65)/5;
+ctx.beginPath();ctx.moveTo(x,25);ctx.lineTo(x,h-25);ctx.stroke();
+}
+
+ctx.fillStyle="#a9bdcf";
+ctx.font="12px Arial";
+ctx.fillText("Stress (MPa)",12,16);
+ctx.fillText("Strain (%)",w-85,h-7);
+
+if(history.length<2)return;
+
+const maxStress=Math.max(10,...history.map(x=>x.stress))*1.15;
+const maxStrain=Math.max(.001,...history.map(x=>Math.abs(x.strain)))*1.15;
+
+ctx.strokeStyle="#36c9f4";
+ctx.lineWidth=3;
+ctx.beginPath();
+
+history.forEach((point,i)=>{
+const x=45+(Math.abs(point.strain)/maxStrain)*(w-65);
+const y=h-25-(point.stress/maxStress)*(h-50);
+if(i===0)ctx.moveTo(x,y);
+else ctx.lineTo(x,y);
+});
+ctx.stroke();
+}
+
+function stop(){
+running=false;
+if(animationId)cancelAnimationFrame(animationId);
+animationId=null;
+lastTime=0;
+$("startBtn").disabled=false;
+$("pauseBtn").disabled=true;
+}
+
+function finish(message){
+stop();
+failed=true;
+$("statusText").textContent=message;
+}
+
+function animate(time){
+if(!running)return;
+if(!lastTime)lastTime=time;
+
+const dt=Math.min((time-lastTime)/1000,.05);
+lastTime=time;
+
+const v=getInputs();
+const speed=v.speed;
+
+if(test==="fatigue"){
+progress+=dt*.08*speed;
+cycleCount=Math.floor(progress*30);
+}
+else if(test==="impact"){
+progress+=dt*.24*speed;
+}
+else{
+progress+=dt*(v.rate/v.maxForce)*.12*speed;
+}
+
+progress=Math.min(1,progress);
+
+const r=calculateResponse();
+
+history.push({stress:r.stress,strain:r.strain});
+updateMachine();
+updateMeasurements();
+drawGraph();
+
+if(test==="tensile"&&r.stress>=r.ultimate){
+finish("Tensile specimen reached the illustrative ultimate-strength limit. The simulation has stopped.");
+return;
+}
+
+if(test==="compression"&&progress>=1){
+finish("Compression simulation completed. Observe the shortened and barrel-shaped specimen.");
+return;
+}
+
+if(progress>=1){
+finish("Simulation completed. Reset the machine to run another test.");
+return;
+}
+
+animationId=requestAnimationFrame(animate);
+}
+
+$("startBtn").addEventListener("click",()=>{
+if(progress>=1)return;
+running=true;
+$("startBtn").disabled=true;
+$("pauseBtn").disabled=false;
+$("statusText").textContent="Machine running. Applied force is increasing and specimen response is being updated.";
+lastTime=0;
+animationId=requestAnimationFrame(animate);
+});
+
+$("pauseBtn").addEventListener("click",()=>{
+stop();
+$("statusText").textContent="Simulation paused. Press Start Test to continue.";
+});
+
+$("resetBtn").addEventListener("click",()=>{
+selectTest(test);
+});
+
+["material","area","length","maxForce","rate","speed"].forEach(id=>{
+$(id).addEventListener("change",()=>{
+if(!running){
+updateMeasurements();
+drawGraph();
+}
+});
+});
+
+selectTest("tensile");
+</script>
+</body>
+</html>
